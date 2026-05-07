@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>苏教版小学科学·毕业复习乐园</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1><span class="logo">🔬</span><span>苏教版小学科学·毕业复习乐园</span></h1>
+  <div class="meta">
+    <span id="passportMini" class="passport-mini" title="点击切到我的科学护照">🪪 点击查看护照</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="map" class="active">🗺️ 知识地图</button>
+  <button data-tab="cards">🧪 实验卡片</button>
+  <button data-tab="arena">⚖️ 概念擂台</button>
+  <button data-tab="theatre">🎭 生活微剧场</button>
+  <button data-tab="quiz">🎯 闯关测验</button>
+  <button data-tab="passport">🪪 我的护照</button>
+  <button data-tab="dash">📊 学习看板</button>
+</nav>
+
+<main>
+
+<!-- ============ Module 1: Knowledge Map ============ -->
+<section class="module active" id="m-map">
+  <h2 class="module-title">知识地图（思维导图）<span class="pill">点击节点展开</span></h2>
+  <p class="module-sub">四大领域 → 章节 → 知识点。开启“半填空模式”后，关键词被遮住，悬停或点击查看答案。</p>
+  <div class="map-toolbar">
+    <button class="btn" id="btnExpandAll">📂 全部展开</button>
+    <button class="btn" id="btnCollapseAll">📁 全部收起</button>
+    <button class="btn" id="btnBlankMode">👀 半填空模式：关</button>
+    <span class="legend">💡 提示：双击中心节点可重置视图</span>
+  </div>
+  <div id="knowledgeMap"></div>
+  <div class="node-detail" id="nodeDetail">
+    <h3>选择一个知识点查看详情</h3>
+    <p style="color:var(--ink-2)">单击思维导图中的任意叶子节点，这里会展示要点、口诀和易错提醒。</p>
+  </div>
+</section>
+
+<!-- ============ Module 2: Experiment Cards ============ -->
+<section class="module" id="m-cards">
+  <h2 class="module-title">实验卡片库<span class="pill">点击卡片翻页查看结论</span></h2>
+  <p class="module-sub">教材中的核心实验。每张卡都有材料 / 假设 / 控制变量 / 结论。可标记“已掌握”或“未掌握”——未掌握自动进入“错题本”。</p>
+  <div class="filter-bar" id="cardFilter"></div>
+  <div class="card-grid" id="cardGrid"></div>
+</section>
+
+<!-- ============ Module 3: Concept Arena ============ -->
+<section class="module" id="m-arena">
+  <h2 class="module-title">概念擂台<span class="pill">拖拽分类</span></h2>
+  <p class="module-sub">把下面的特征拖到正确的概念框里。系统自动判分。3 组对比题，每答对一组解锁“快速判断”关。</p>
+  <div class="arena-bar">
+    <span class="score">本轮得分：<b id="arenaScore">0</b> / <b id="arenaTotal">0</b></span>
+    <button id="arenaCheck">✅ 提交判分</button>
+    <button id="arenaNew" class="alt">🔄 换一组</button>
+  </div>
+  <div class="arena" id="arenaBoard"></div>
+  <div class="feature-pool" id="featurePool"></div>
+  <div class="feedback" id="arenaFeedback"></div>
+  <div class="quick-judge" id="quickJudge" style="display:none">
+    <h4>⚡ 快速判断（解锁挑战）</h4>
+    <div id="quickJudgeQs"></div>
+  </div>
+</section>
+
+<!-- ============ Module 4: Life Theatre ============ -->
+<section class="module" id="m-theatre">
+  <h2 class="module-title">生活科学微剧场<span class="pill">每周轮换</span></h2>
+  <p class="module-sub">真实情境中的科学问题。先自己想一想，再点“查看范例答案”对照。优秀想法会出现在右下方的“想法墙”。</p>
+  <div id="sceneList"></div>
+  <div class="ideas-wall">
+    <h4>✨ 优秀想法墙</h4>
+    <div id="ideasWall"></div>
+  </div>
+</section>
+
+<!-- ============ Module 5: Quiz ============ -->
+<section class="module" id="m-quiz">
+  <h2 class="module-title">闯关测验<span class="pill">游戏化自测</span></h2>
+  <p class="module-sub">毕业题型练习。每题 45 秒，连击有特效；章节闯关需通关解锁下一关。</p>
+  <div class="quiz-modes" id="quizModes">
+    <button data-mode="daily" class="active">
+      <h4>📅 每日 10 题</h4>
+      <p>覆盖各题型，记录最近 5 次成绩</p>
+    </button>
+    <button data-mode="chapter">
+      <h4>🏰 章节闯关</h4>
+      <p>物质 → 生命 → 地球 → 工程，依次解锁</p>
+    </button>
+    <button data-mode="challenge">
+      <h4>⚔️ 挑战赛（15 题）</h4>
+      <p>历年真题随机抽题，生成报告</p>
+    </button>
+  </div>
+  <div class="quiz-stage" id="quizStage">
+    <div id="quizPanel"></div>
+  </div>
+  <div class="quiz-history">
+    <h4>📈 最近 5 次成绩</h4>
+    <div class="history-bars" id="historyBars"></div>
+  </div>
+</section>
+
+<!-- ============ Module 6: Passport ============ -->
+<section class="module" id="m-passport">
+  <h2 class="module-title">我的科学护照<span class="pill">成长激励</span></h2>
+  <p class="module-sub">本地保存（无需登录）。完成知识点、实验卡和测验都可以解锁勋章。每天打卡可累计印章兑换奖励。</p>
+  <div class="passport">
+    <h3 id="passportName">小小科学家</h3>
+    <div>已掌握知识点 <b id="masteryCount">0</b> / <b id="masteryTotal">0</b></div>
+    <div class="progress-row">
+      <small>知识掌握进度</small>
+      <div class="progress-bar"><span id="masteryBar" style="width:0%"></span></div>
+    </div>
+    <div>累计闯关次数：<b id="quizCount">0</b>　|　最高得分：<b id="bestScore">0</b>　|　连续打卡：<b id="streakDays">0</b> 天</div>
+  </div>
+
+  <div class="badges" id="badgeGrid"></div>
+
+  <div class="calendar">
+    <h4><span id="calMonthLabel">本月打卡</span> <span id="stampCount" style="font-size:13px;color:var(--ink-2)">已盖章 0 个</span></h4>
+    <div class="days" id="calDays"></div>
+  </div>
+
+  <div class="reward" id="rewardBox">
+    集满 <b>7 个连续印章</b>可解锁“科学小魔术”视频奖励 🪄
+  </div>
+</section>
+
+<!-- ============ Module 7: Dashboard ============ -->
+<section class="module" id="m-dash">
+  <h2 class="module-title">学习看板<span class="pill">学生 / 家长共用</span></h2>
+  <p class="module-sub">汇总你最近的学习情况：薄弱知识点、学习时长和成绩走势。学生用来发现要复习的重点，家长用来了解孩子进度，可一键打印薄弱题集。</p>
+  <div class="auth-row">
+    <input type="text" id="watcherName" placeholder="可填写昵称（学生 / 家长，可选）">
+    <button class="print-btn" onclick="window.print()">🖨️ 一键打印薄弱题集</button>
+  </div>
+  <div class="dash-grid">
+    <div class="dash-card">
+      <h4>📍 薄弱知识点热力图</h4>
+      <div class="heatmap" id="heatmap"></div>
+      <p style="font-size:12px;color:var(--ink-2);margin-top:6px">颜色越深，说明此知识点错误率越高，建议重点复习。</p>
+    </div>
+    <div class="dash-card">
+      <h4>⏱️ 近 7 日学习时长（分钟）</h4>
+      <div class="study-bars" id="studyBars"></div>
+    </div>
+    <div class="dash-card">
+      <h4>🎯 闯关成绩走势</h4>
+      <div class="history-bars" id="dashHistoryBars"></div>
+    </div>
+    <div class="dash-card">
+      <h4>📋 个人薄弱题集（可打印）</h4>
+      <ol id="weakList" style="margin:0;padding-left:18px;font-size:13px;color:var(--ink-2)"></ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 苏教版小学科学·毕业复习乐园　|　知识来源：江苏凤凰教育出版社《义务教育教科书·科学》一至六年级
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="data/data-grade-1-v1.js"></script>
+<script src="data/data-grade-1-v2.js"></script>
+<script src="data/data-grade-2-v1.js"></script>
+<script src="data/data-grade-2-v2.js"></script>
+<script src="data/data-grade-3-v1.js"></script>
+<script src="data/data-grade-3-v2.js"></script>
+<script src="data/data-grade-4-v1.js"></script>
+<script src="data/data-grade-4-v2.js"></script>
+<script src="data/data-grade-5-v1.js"></script>
+<script src="data/data-grade-5-v2.js"></script>
+<script src="data/data-grade-6-v1.js"></script>
+<script src="data/data-grade-6-v2.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
