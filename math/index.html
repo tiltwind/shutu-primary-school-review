@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人教版小学数学·毕业总复习</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1><span class="logo">📐</span><span>人教版小学数学·毕业总复习</span></h1>
+  <div class="meta">
+    <span id="streakMini" class="streak-mini" title="点击查看打卡墙">🔥 连续打卡 <b id="streakNum">0</b> 天</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="map"    class="active">🗺️ 知识树</button>
+  <button data-tab="book">📖 公式手册</button>
+  <button data-tab="daily">⚡ 每日闯关</button>
+  <button data-tab="topic">🎯 专题练习</button>
+  <button data-tab="error">🩹 错题本</button>
+  <button data-tab="exam">📝 模拟考场</button>
+  <button data-tab="dash">📊 学习看板</button>
+  <button data-tab="check">📅 打卡墙</button>
+</nav>
+
+<main>
+
+<!-- ============ Module 1: Knowledge Tree / Topic Map ============ -->
+<section class="module active" id="m-map">
+  <h2 class="module-title">知识树 / 考点地图<span class="pill">六大模块全景</span></h2>
+  <p class="module-sub">数与运算、代数初步、几何图形、统计与概率、量率与单位、生活应用——点击叶子节点查看详情。开启"半填空模式"后关键词被遮住，悬停或点击查看答案。</p>
+  <div class="map-toolbar">
+    <div class="view-switch" id="viewSwitch">
+      <button class="vbtn active" data-view="map">🧠 思维导图</button>
+      <button class="vbtn" data-view="tree">🌳 树状总览</button>
+    </div>
+    <button class="btn" id="btnExpandAll">📂 全部展开</button>
+    <button class="btn" id="btnCollapseAll">📁 全部收起</button>
+    <button class="btn" id="btnBlankMode">👀 半填空模式：关</button>
+    <span class="legend" id="viewLegend">💡 双击中心节点可重置视图</span>
+  </div>
+  <div id="knowledgeMap"></div>
+  <div id="knowledgeTree" style="display:none"></div>
+  <div class="node-detail" id="nodeDetail">
+    <h3>选择一个知识点查看详情</h3>
+    <p style="color:var(--ink-2)">单击思维导图中的任意叶子节点，这里会展示要点、口诀和易错提醒。</p>
+  </div>
+</section>
+
+<!-- ============ Module 2: Formula Handbook ============ -->
+<section class="module" id="m-book">
+  <h2 class="module-title">公式与定义手册<span class="pill">一键隐藏 / 显示</span></h2>
+  <p class="module-sub">按几何公式、运算定律、单位换算等分类汇总。点击"默写模式"后公式正文将被遮挡，点一下露出，方便自我检测。</p>
+  <div class="book-toolbar">
+    <div class="cat-pills" id="bookCats"></div>
+    <button class="btn" id="bookHideAll">👀 默写模式：关</button>
+    <span class="legend">已记忆：<b id="bookMasteredNum">0</b> / <b id="bookTotalNum">0</b></span>
+  </div>
+  <div class="formula-grid" id="formulaGrid"></div>
+</section>
+
+<!-- ============ Module 3: Daily Calculation ============ -->
+<section class="module" id="m-daily">
+  <h2 class="module-title">每日计算闯关<span class="pill">5~10 题 · 自动批改</span></h2>
+  <p class="module-sub">每天一组口算 / 竖式 / 解方程。难度可调，做错的题自动入错题本，连续做满 7 天解锁"计算小将"称号。</p>
+  <div class="daily-toolbar">
+    <div class="seg" id="dailyDiff">
+      <button data-d="basic" class="active">基础</button>
+      <button data-d="mid">易错混合</button>
+      <button data-d="hard">挑战</button>
+    </div>
+    <div class="seg" id="dailyCount">
+      <button data-c="5" class="active">5 题</button>
+      <button data-c="10">10 题</button>
+    </div>
+    <button class="btn primary" id="dailyStart">🚀 开始挑战</button>
+    <span class="legend">本次用时：<b id="dailyTimer">0″</b></span>
+  </div>
+  <div class="daily-stage" id="dailyStage">
+    <div class="empty-tip">点击"开始挑战"获取今天的题目。</div>
+  </div>
+  <div class="daily-history">
+    <h4>📈 最近 7 次记录</h4>
+    <div class="history-bars" id="dailyHistoryBars"></div>
+  </div>
+</section>
+
+<!-- ============ Module 4: Topic Practice ============ -->
+<section class="module" id="m-topic">
+  <h2 class="module-title">专题练习区<span class="pill">按知识点突破</span></h2>
+  <p class="module-sub">选择一个专题，系统抽 5~10 题。每题都有详细解析和"错误原因"标记（粗心 / 概念不清 / 思路阻塞）。</p>
+  <div class="topic-toolbar">
+    <select id="topicSelect"></select>
+    <button class="btn primary" id="topicStart">🎯 开始练习</button>
+    <span class="legend">已练习：<b id="topicDoneNum">0</b> 题　|　正确率：<b id="topicAccNum">—</b></span>
+  </div>
+  <div class="topic-stage" id="topicStage">
+    <div class="empty-tip">先选一个专题，再点"开始练习"。</div>
+  </div>
+</section>
+
+<!-- ============ Module 5: Error Notebook ============ -->
+<section class="module" id="m-error">
+  <h2 class="module-title">错题本<span class="pill">自动收录</span></h2>
+  <p class="module-sub">"消灭错题就等于提分。"每日计算和专题练习中做错的题会自动收录在这里，可以重做、查看同类题、按错误原因筛选。</p>
+  <div class="error-toolbar">
+    <div class="seg" id="errorReason">
+      <button data-r="all" class="active">全部</button>
+      <button data-r="careless">粗心</button>
+      <button data-r="concept">概念不清</button>
+      <button data-r="block">思路阻塞</button>
+    </div>
+    <button class="btn" id="errorClear">🗑️ 清空错题本</button>
+    <span class="legend">共 <b id="errorTotalNum">0</b> 题</span>
+  </div>
+  <div class="error-list" id="errorList">
+    <div class="empty-tip">还没有错题。继续努力～</div>
+  </div>
+</section>
+
+<!-- ============ Module 6: Mock Exam ============ -->
+<section class="module" id="m-exam">
+  <h2 class="module-title">模拟考场<span class="pill">真题演练</span></h2>
+  <p class="module-sub">严格限时，自动评分并生成报告。报告包括各模块正确率、用时分布。</p>
+  <div class="exam-paper-list" id="examPaperList"></div>
+  <div class="exam-stage" id="examStage" style="display:none"></div>
+  <div class="exam-report" id="examReport" style="display:none"></div>
+</section>
+
+<!-- ============ Module 7: Dashboard ============ -->
+<section class="module" id="m-dash">
+  <h2 class="module-title">学习进度 & 数据看板<span class="pill">学生 / 家长共用</span></h2>
+  <p class="module-sub">汇总你最近的学习情况：各模块掌握度、计算正确率变化、错题重做通过率。家长用来了解孩子进度，可一键打印薄弱题集。</p>
+  <div class="auth-row">
+    <input type="text" id="watcherName" placeholder="可填写昵称（学生 / 家长，可选）">
+    <button class="print-btn" onclick="window.print()">🖨️ 一键打印薄弱题集</button>
+  </div>
+  <div class="dash-grid">
+    <div class="dash-card">
+      <h4>📍 六大模块掌握雷达图</h4>
+      <div id="radarChart" style="height:280px"></div>
+    </div>
+    <div class="dash-card">
+      <h4>🧮 计算正确率走势（近 10 次）</h4>
+      <div class="history-bars" id="dashAccBars"></div>
+    </div>
+    <div class="dash-card">
+      <h4>🩹 错题分布（按原因）</h4>
+      <div class="reason-bars" id="reasonBars"></div>
+    </div>
+    <div class="dash-card">
+      <h4>📋 个人薄弱题集（可打印）</h4>
+      <ol id="weakList"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Module 8: Check-in Wall ============ -->
+<section class="module" id="m-check">
+  <h2 class="module-title">激励 & 打卡墙<span class="pill">每日坚持</span></h2>
+  <p class="module-sub">每天点击"今日打卡"积累连续天数；可设置个人复习目标，完成后获得鼓励语和印章。</p>
+  <div class="check-card">
+    <div class="check-stats">
+      <div><small>连续打卡</small><b id="streakBig">0</b><span>天</span></div>
+      <div><small>累计闯关</small><b id="quizCountBig">0</b><span>次</span></div>
+      <div><small>最高得分</small><b id="bestScoreBig">0</b><span>分</span></div>
+    </div>
+    <button class="btn primary big" id="checkInBtn">📅 今日打卡</button>
+    <p id="checkMsg" class="check-msg">点击打卡获取今日鼓励语～</p>
+  </div>
+  <div class="goal-setter">
+    <h4>🎯 设置本周复习目标</h4>
+    <div class="goal-row">
+      <input type="text" id="goalInput" placeholder="例如：本周攻克分数应用题">
+      <button class="btn" id="goalSave">保存</button>
+    </div>
+    <div id="goalCurrent" class="goal-current"></div>
+  </div>
+  <div class="badges" id="badgeGrid"></div>
+  <div class="calendar">
+    <h4><span id="calMonthLabel">本月打卡</span> <span id="stampCount" class="legend">已盖章 0 个</span></h4>
+    <div class="days" id="calDays"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 人教版小学数学·毕业总复习　|　所有数据保存在你本地浏览器中（localStorage），换设备需重新打卡
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="data/data-grade-1-v1.js"></script>
+<script src="data/data-grade-1-v2.js"></script>
+<script src="data/data-grade-2-v1.js"></script>
+<script src="data/data-grade-2-v2.js"></script>
+<script src="data/data-grade-3-v1.js"></script>
+<script src="data/data-grade-3-v2.js"></script>
+<script src="data/data-grade-4-v1.js"></script>
+<script src="data/data-grade-4-v2.js"></script>
+<script src="data/data-grade-5-v1.js"></script>
+<script src="data/data-grade-5-v2.js"></script>
+<script src="data/data-grade-6-v1.js"></script>
+<script src="data/data-grade-6-v2.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

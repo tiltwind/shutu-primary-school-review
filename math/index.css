@@ -1,0 +1,460 @@
+:root{
+  --bg:#f5f3ff;
+  --primary:#6366f1;
+  --primary-dark:#4338ca;
+  --accent:#22c55e;
+  --accent-2:#fb923c;
+  --pink:#ec4899;
+  --purple:#8b5cf6;
+  --yellow:#fbbf24;
+  --red:#ef4444;
+  --ink:#0f172a;
+  --ink-2:#475569;
+  --ink-3:#94a3b8;
+  --line:#e2e8f0;
+  --card:#ffffff;
+  --shadow:0 8px 24px rgba(15,23,42,.08);
+  --shadow-lg:0 20px 50px rgba(99,102,241,.18);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  background:linear-gradient(180deg,#f5f3ff 0%,#fdf2f8 100%);
+  color:var(--ink);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ Header & Tabs ============ */
+header.app-header{
+  padding:18px 24px;
+  background:linear-gradient(120deg,#6366f1,#8b5cf6 50%,#ec4899);
+  color:#fff;
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+header.app-header h1{
+  margin:0;font-size:22px;letter-spacing:1px;
+  display:flex;align-items:center;gap:10px;
+}
+header.app-header h1 .logo{
+  width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.18);
+  display:inline-flex;align-items:center;justify-content:center;font-size:22px;
+  border:1px solid rgba(255,255,255,.3);
+}
+header.app-header .streak-mini{
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);
+  padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer;
+}
+nav.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;
+}
+nav.tabs button{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:9px 14px;border-radius:999px;cursor:pointer;font-size:14px;
+  transition:.2s ease;display:inline-flex;align-items:center;gap:6px;
+}
+nav.tabs button:hover{border-color:var(--primary);color:var(--primary)}
+nav.tabs button.active{
+  background:linear-gradient(120deg,var(--primary),var(--purple));
+  color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(99,102,241,.35);
+}
+main{max-width:1200px;margin:0 auto;padding:24px;}
+.module{display:none;animation:fade .35s ease}
+.module.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2.module-title{margin:0 0 8px 0;font-size:24px;display:flex;align-items:center;gap:10px}
+h2.module-title .pill{
+  font-size:12px;background:#fef3c7;color:#92400e;
+  border-radius:999px;padding:2px 10px;font-weight:500;
+}
+p.module-sub{color:var(--ink-2);margin:0 0 18px 0;font-size:14px}
+.legend{font-size:13px;color:var(--ink-2)}
+.empty-tip{padding:30px;text-align:center;color:var(--ink-3);font-size:14px;
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);}
+
+/* ============ Generic buttons ============ */
+.btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:8px 14px;font-size:13px;cursor:pointer;color:var(--ink-2);
+  transition:.15s;
+}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn.active{background:var(--primary);color:#fff;border-color:transparent}
+.btn.primary{background:linear-gradient(120deg,var(--primary),var(--purple));color:#fff;border:0}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.big{font-size:15px;padding:12px 28px;border-radius:12px}
+.seg{display:inline-flex;background:#f1f5f9;border-radius:10px;padding:3px;gap:2px}
+.seg button{
+  border:0;background:transparent;color:var(--ink-2);
+  padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px;transition:.2s;
+}
+.seg button:hover{color:var(--primary)}
+.seg button.active{
+  background:#fff;color:var(--primary);
+  box-shadow:0 2px 6px rgba(15,23,42,.08);font-weight:600;
+}
+select{
+  border:1px solid var(--line);border-radius:10px;padding:8px 12px;
+  font-size:13px;background:#fff;color:var(--ink);
+}
+
+/* ============ Module 1 — Knowledge map ============ */
+.map-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.map-toolbar .legend{margin-left:auto}
+.view-switch{display:inline-flex;background:#f1f5f9;border-radius:10px;padding:3px;gap:2px}
+.view-switch .vbtn{
+  border:0;background:transparent;color:var(--ink-2);
+  padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px;transition:.2s;
+}
+.view-switch .vbtn:hover{color:var(--primary)}
+.view-switch .vbtn.active{
+  background:#fff;color:var(--primary);
+  box-shadow:0 2px 6px rgba(15,23,42,.08);font-weight:600;
+}
+#knowledgeMap{width:100%;height:560px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);}
+#knowledgeTree{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
+.tree-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;}
+.tree-domain{
+  border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;align-self:start;
+}
+.tree-domain-head{
+  cursor:pointer;padding:12px 14px;font-size:16px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#fafbff,#f1f5f9);border-bottom:1px solid var(--line);
+}
+.tree-domain-head .caret,
+.tree-chapter-head .caret{
+  display:inline-block;font-size:10px;color:var(--ink-2);transition:.2s;width:12px;
+}
+.tree-domain.collapsed > .tree-domain-head .caret,
+.tree-chapter.collapsed > .tree-chapter-head .caret{transform:rotate(-90deg)}
+.tree-domain.collapsed > .tree-chapters{display:none}
+.tree-domain-head .count{
+  margin-left:auto;font-size:12px;color:var(--ink-2);font-weight:400;
+  background:#fff;padding:2px 10px;border-radius:99px;border:1px solid var(--line);
+}
+.tree-chapters{padding:10px;display:flex;flex-direction:column;gap:8px}
+.tree-chapter{border:1px solid var(--line);border-radius:10px;background:#fff}
+.tree-chapter-head{
+  cursor:pointer;padding:8px 12px;font-size:14px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+}
+.tree-chapter-head .grade-tag{
+  font-size:11px;background:#eef2ff;color:#4338ca;
+  padding:1px 8px;border-radius:99px;font-weight:500;
+}
+.tree-chapter-head .count{margin-left:auto;font-size:11px;color:var(--ink-2);font-weight:400}
+.tree-chapter.collapsed > .tree-leaves{display:none}
+.tree-leaves{padding:2px 10px 10px 10px;display:flex;flex-direction:column;gap:6px}
+.tree-leaf{
+  border-left:3px solid var(--line);padding:8px 10px;
+  background:#fafbff;border-radius:0 8px 8px 0;
+}
+.tree-leaf .leaf-name{font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px}
+.tree-leaf .leaf-text{margin-top:4px;color:var(--ink-2);line-height:1.7;font-size:13px}
+.tree-leaf .leaf-mnemonic{
+  margin-top:6px;background:linear-gradient(90deg,#fef9c3,#fde68a);
+  padding:4px 10px;border-radius:6px;color:#78350f;font-size:12px;
+}
+.tree-leaf .blank,
+.node-detail .blank,
+.formula-card .blank{
+  background:#cbd5e1;color:#cbd5e1;border-radius:4px;padding:0 4px;
+  cursor:pointer;transition:.2s;user-select:none;
+}
+.tree-leaf .blank.revealed,
+.node-detail .blank.revealed,
+.formula-card .blank.revealed{background:#fde68a;color:#92400e}
+.node-detail{
+  margin-top:14px;background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
+  min-height:90px;
+}
+.node-detail h3{margin:0 0 10px 0;font-size:18px;color:var(--primary-dark)}
+.node-detail .mnemonic{
+  background:linear-gradient(90deg,#fef9c3,#fde68a);padding:10px 14px;border-radius:10px;
+  color:#78350f;font-size:14px;margin-top:8px;
+}
+
+/* ============ Module 2 — Formula Handbook ============ */
+.book-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.book-toolbar .legend{margin-left:auto}
+.cat-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cat-pills .cat{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:6px 12px;border-radius:99px;cursor:pointer;font-size:12px;transition:.15s;
+}
+.cat-pills .cat:hover{border-color:var(--primary);color:var(--primary)}
+.cat-pills .cat.active{background:var(--primary);color:#fff;border-color:transparent}
+.formula-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;
+}
+.formula-card{
+  background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;transition:.2s;
+}
+.formula-card.mastered{border-color:var(--accent);background:#f0fdf4}
+.formula-card .fcat{
+  font-size:11px;background:#eef2ff;color:#4338ca;padding:2px 8px;border-radius:99px;
+  align-self:flex-start;
+}
+.formula-card.mastered .fcat{background:#dcfce7;color:#15803d}
+.formula-card .fname{font-weight:600;font-size:14px}
+.formula-card .fexpr{
+  background:#f8fafc;border-radius:8px;padding:8px 10px;
+  font-family:"Menlo","Consolas",monospace;font-size:14px;color:var(--ink);line-height:1.7;
+}
+.formula-card .fnote{font-size:12px;color:var(--ink-2);line-height:1.6}
+.formula-card .fmark{
+  align-self:flex-start;font-size:12px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;padding:3px 12px;border-radius:99px;color:var(--ink-2);
+}
+.formula-card.mastered .fmark{background:var(--accent);color:#fff;border-color:transparent}
+.formula-card.hide-mode .fexpr,
+.formula-card.hide-mode .fnote{filter:blur(6px);transition:filter .2s;cursor:pointer}
+.formula-card.hide-mode .fexpr:hover,
+.formula-card.hide-mode .fnote:hover,
+.formula-card.hide-mode.revealed .fexpr,
+.formula-card.hide-mode.revealed .fnote{filter:none}
+
+/* ============ Module 3 — Daily Calculation ============ */
+.daily-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.daily-toolbar .legend{margin-left:auto}
+.daily-stage{
+  background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-height:120px;
+}
+.daily-stage .empty-tip{padding:0;background:transparent;box-shadow:none}
+.daily-q{
+  display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px dashed var(--line);
+  flex-wrap:wrap;
+}
+.daily-q:last-child{border-bottom:0}
+.daily-q .qno{
+  width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;
+  flex-shrink:0;
+}
+.daily-q .qbody{flex:1;min-width:200px;font-size:16px;font-family:"Menlo","Consolas",monospace}
+.daily-q input{
+  width:120px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;
+  font-size:15px;font-family:"Menlo","Consolas",monospace;
+}
+.daily-q .res{font-size:13px;font-weight:600;min-width:60px}
+.daily-q .res.ok{color:var(--accent)}
+.daily-q .res.no{color:var(--red)}
+.daily-q .exp{
+  width:100%;background:#fef9c3;color:#78350f;padding:6px 10px;border-radius:8px;
+  font-size:12px;line-height:1.6;
+}
+.daily-foot{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.daily-foot .score{font-size:18px;font-weight:600;color:var(--primary-dark)}
+.daily-history{margin-top:18px;background:#fff;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.daily-history h4{margin:0 0 10px 0;font-size:14px}
+.history-bars{display:flex;gap:6px;align-items:flex-end;height:80px}
+.history-bars .h-bar{
+  flex:1;min-width:14px;background:linear-gradient(180deg,var(--primary),var(--purple));
+  border-radius:4px 4px 0 0;position:relative;
+}
+.history-bars .h-bar::after{
+  content:attr(data-val);position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:var(--ink-2);
+}
+
+/* ============ Module 4 — Topic Practice ============ */
+.topic-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.topic-toolbar .legend{margin-left:auto}
+.topic-stage{background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-height:120px}
+.topic-q{padding:14px 0;border-bottom:1px dashed var(--line)}
+.topic-q:last-child{border-bottom:0}
+.topic-q .q-head{font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.topic-q .q-head .qtype{font-size:11px;background:#eef2ff;color:#4338ca;padding:2px 8px;border-radius:99px}
+.topic-q .q-text{font-size:14px;line-height:1.7;color:var(--ink)}
+.topic-q .opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.topic-q .opts label{
+  border:1px solid var(--line);background:#fafbff;border-radius:8px;
+  padding:8px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;
+}
+.topic-q .opts label:hover{border-color:var(--primary)}
+.topic-q .opts label.picked{border-color:var(--primary);background:#eef2ff}
+.topic-q .opts label.correct{border-color:var(--accent);background:#f0fdf4}
+.topic-q .opts label.wrong{border-color:var(--red);background:#fef2f2}
+.topic-q input.fillin{
+  border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;
+  font-family:"Menlo","Consolas",monospace;width:160px;
+}
+.topic-q .reason-pick{
+  display:none;margin-top:8px;gap:6px;flex-wrap:wrap;
+}
+.topic-q .reason-pick.show{display:flex}
+.topic-q .reason-pick small{font-size:12px;color:var(--ink-2);width:100%}
+.topic-q .reason-pick button{
+  border:1px solid var(--line);background:#fff;padding:4px 10px;border-radius:99px;
+  font-size:12px;cursor:pointer;color:var(--ink-2);
+}
+.topic-q .reason-pick button:hover{border-color:var(--primary);color:var(--primary)}
+.topic-q .reason-pick button.picked{background:var(--accent-2);color:#fff;border-color:transparent}
+.topic-q .exp{
+  margin-top:8px;background:#fef9c3;color:#78350f;padding:8px 12px;border-radius:8px;
+  font-size:13px;line-height:1.6;
+}
+.topic-q .res{margin-top:6px;font-weight:600;font-size:13px}
+.topic-q .res.ok{color:var(--accent)}
+.topic-q .res.no{color:var(--red)}
+.topic-foot{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ============ Module 5 — Error Notebook ============ */
+.error-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.error-toolbar .legend{margin-left:auto}
+.error-list{display:flex;flex-direction:column;gap:10px}
+.error-card{
+  background:#fff;border-radius:12px;padding:14px;border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;
+}
+.error-card .e-head{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.error-card .e-head .e-reason{
+  background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:99px;font-size:11px;
+}
+.error-card .e-head .e-topic{
+  background:#eef2ff;color:#4338ca;padding:2px 8px;border-radius:99px;font-size:11px;
+}
+.error-card .e-q{font-size:14px;font-weight:500}
+.error-card .e-ans{font-size:12px;color:var(--ink-2)}
+.error-card .e-actions{display:flex;gap:8px;margin-top:4px}
+
+/* ============ Module 6 — Mock Exam ============ */
+.exam-paper-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.exam-paper{
+  background:#fff;border-radius:14px;padding:16px;border:1px solid var(--line);
+  cursor:pointer;transition:.2s;
+}
+.exam-paper:hover{border-color:var(--primary);box-shadow:var(--shadow)}
+.exam-paper h4{margin:0 0 6px 0;font-size:15px;display:flex;align-items:center;gap:8px}
+.exam-paper p{margin:4px 0;font-size:12px;color:var(--ink-2)}
+.exam-paper .ept{font-size:11px;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:99px}
+.exam-stage{
+  margin-top:14px;background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
+}
+.exam-bar{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px;position:sticky;top:60px;
+  background:#fff;
+}
+.exam-bar .timer{
+  font-family:"Menlo",monospace;font-size:18px;font-weight:600;color:var(--primary-dark);
+}
+.exam-bar .timer.warn{color:var(--red);animation:flash 1s infinite}
+@keyframes flash{50%{opacity:.5}}
+.exam-report{
+  margin-top:14px;background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
+}
+.exam-report h3{margin-top:0}
+.exam-report .score-big{font-size:48px;font-weight:700;color:var(--primary-dark)}
+
+/* ============ Module 7 — Dashboard ============ */
+.auth-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.auth-row input{
+  flex:1;min-width:160px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;
+  font-size:13px;
+}
+.print-btn{
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#fff;border:0;
+  border-radius:10px;padding:8px 16px;font-size:13px;cursor:pointer;
+}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.dash-card{
+  background:#fff;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);
+}
+.dash-card h4{margin:0 0 10px 0;font-size:14px}
+.dash-card ol{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2);line-height:1.8}
+.reason-bars{display:flex;flex-direction:column;gap:8px}
+.reason-bars .r-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.reason-bars .r-row .r-name{width:70px;color:var(--ink-2)}
+.reason-bars .r-row .r-track{
+  flex:1;height:8px;background:#f1f5f9;border-radius:4px;overflow:hidden;
+}
+.reason-bars .r-row .r-fill{
+  height:100%;background:linear-gradient(90deg,var(--accent-2),var(--pink));border-radius:4px;
+}
+
+/* ============ Module 8 — Check-in Wall ============ */
+.check-card{
+  background:linear-gradient(120deg,#eef2ff,#fdf2f8);
+  border-radius:var(--radius);padding:24px;text-align:center;margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+.check-stats{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;
+}
+.check-stats > div{
+  background:#fff;border-radius:14px;padding:12px 20px;min-width:120px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.check-stats small{color:var(--ink-2);font-size:12px}
+.check-stats b{font-size:28px;color:var(--primary-dark);font-weight:700;line-height:1.2}
+.check-stats span{font-size:12px;color:var(--ink-2)}
+.check-msg{margin-top:14px;color:var(--primary-dark);font-size:14px}
+.goal-setter{
+  background:#fff;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:16px;
+}
+.goal-setter h4{margin:0 0 10px 0;font-size:14px}
+.goal-row{display:flex;gap:8px;flex-wrap:wrap}
+.goal-row input{
+  flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;
+}
+.goal-current{margin-top:10px;font-size:13px;color:var(--accent);font-weight:500}
+.badges{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px;
+}
+.badge{
+  background:#fff;border-radius:14px;padding:12px;text-align:center;
+  box-shadow:var(--shadow);opacity:.45;transition:.3s;
+  border:2px dashed var(--line);
+}
+.badge.unlocked{
+  opacity:1;border:2px solid var(--accent);
+  background:linear-gradient(180deg,#f0fdf4,#fff);
+}
+.badge .b-icon{font-size:32px;line-height:1}
+.badge .b-name{font-weight:600;font-size:13px;margin:6px 0 2px}
+.badge .b-desc{font-size:11px;color:var(--ink-2)}
+.calendar{background:#fff;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.calendar h4{margin:0 0 10px 0;font-size:14px;display:flex;align-items:center;gap:10px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days .d{
+  aspect-ratio:1;border-radius:8px;background:#f8fafc;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink-3);
+  border:1px solid var(--line);
+}
+.days .d.stamp{
+  background:linear-gradient(135deg,var(--accent),#10b981);color:#fff;border-color:transparent;
+  font-weight:600;
+}
+.days .d.today{outline:2px solid var(--primary);outline-offset:1px}
+
+/* ============ Toast & Print ============ */
+.toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+  background:rgba(15,23,42,.92);color:#fff;padding:10px 18px;border-radius:10px;
+  font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:999;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+footer{text-align:center;padding:20px;color:var(--ink-3);font-size:12px}
+
+@media print{
+  header, nav.tabs, footer, .toast{display:none !important}
+  .module{display:none !important}
+  .module#m-dash{display:block !important}
+  .auth-row, .dash-card:not(:last-child){display:none !important}
+  .dash-card{box-shadow:none !important;border:1px solid #ccc}
+}
+
+@media (max-width:640px){
+  main{padding:14px}
+  h2.module-title{font-size:20px}
+  #knowledgeMap{height:420px}
+  header.app-header h1{font-size:18px}
+}
