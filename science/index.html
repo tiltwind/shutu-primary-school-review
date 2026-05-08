@@ -30,15 +30,20 @@
 
 <!-- ============ Module 1: Knowledge Map ============ -->
 <section class="module active" id="m-map">
-  <h2 class="module-title">知识地图（思维导图）<span class="pill">点击节点展开</span></h2>
-  <p class="module-sub">四大领域 → 章节 → 知识点。开启“半填空模式”后，关键词被遮住，悬停或点击查看答案。</p>
+  <h2 class="module-title">知识地图<span class="pill">两种视图任选</span></h2>
+  <p class="module-sub">四大领域 → 章节 → 知识点。思维导图适合点查重点，树状总览把全部知识平铺展示，方便系统通览。开启“半填空模式”后，关键词被遮住，悬停或点击查看答案。</p>
   <div class="map-toolbar">
+    <div class="view-switch" id="viewSwitch">
+      <button class="vbtn active" data-view="map">🧠 思维导图</button>
+      <button class="vbtn" data-view="tree">🌳 树状总览</button>
+    </div>
     <button class="btn" id="btnExpandAll">📂 全部展开</button>
     <button class="btn" id="btnCollapseAll">📁 全部收起</button>
     <button class="btn" id="btnBlankMode">👀 半填空模式：关</button>
-    <span class="legend">💡 提示：双击中心节点可重置视图</span>
+    <span class="legend" id="viewLegend">💡 提示：双击中心节点可重置视图</span>
   </div>
   <div id="knowledgeMap"></div>
+  <div id="knowledgeTree" style="display:none"></div>
   <div class="node-detail" id="nodeDetail">
     <h3>选择一个知识点查看详情</h3>
     <p style="color:var(--ink-2)">单击思维导图中的任意叶子节点，这里会展示要点、口诀和易错提醒。</p>

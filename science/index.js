@@ -60,7 +60,7 @@ function setTab(name){
 document.getElementById("passportMini").onclick = ()=>setTab("passport");
 
 /* ===================== Knowledge Map (ECharts) ===================== */
-let chart, blankMode=false;
+let chart, blankMode=false, currentView="map";
 function buildPaths(node, path=[], paths=[]){
   const here = [...path,node.name];
   if(!node.children) paths.push(here);
@@ -82,14 +82,179 @@ function initMap(){
     }
     showNode(params.data);
   });
-  document.getElementById("btnExpandAll").onclick = ()=>renderMap(false);
-  document.getElementById("btnCollapseAll").onclick = ()=>renderMap(true);
+  document.getElementById("btnExpandAll").onclick = ()=>{
+    if(currentView==="map") renderMap(false);
+    else expandAllTree();
+  };
+  document.getElementById("btnCollapseAll").onclick = ()=>{
+    if(currentView==="map") renderMap(true);
+    else collapseAllTree();
+  };
   document.getElementById("btnBlankMode").onclick = e=>{
     blankMode = !blankMode;
     e.target.classList.toggle("active", blankMode);
     e.target.textContent = "👀 半填空模式：" + (blankMode?"开":"关");
+    if(currentView==="tree" && window._treeInited) renderTree();
   };
-  window.addEventListener("resize", ()=>chart.resize());
+  document.getElementById("viewSwitch").addEventListener("click", e=>{
+    const b = e.target.closest(".vbtn");
+    if(!b) return;
+    switchView(b.dataset.view);
+  });
+  window.addEventListener("resize", ()=>{ if(chart) chart.resize(); });
+}
+
+function switchView(view){
+  if(view===currentView) return;
+  currentView = view;
+  document.querySelectorAll("#viewSwitch .vbtn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.view===view);
+  });
+  const mapEl = document.getElementById("knowledgeMap");
+  const treeEl = document.getElementById("knowledgeTree");
+  const detailEl = document.getElementById("nodeDetail");
+  const legend = document.getElementById("viewLegend");
+  if(view==="map"){
+    mapEl.style.display = "block";
+    treeEl.style.display = "none";
+    detailEl.style.display = "block";
+    if(legend) legend.textContent = "💡 提示：双击中心节点可重置视图";
+    if(chart) chart.resize();
+  }else{
+    mapEl.style.display = "none";
+    treeEl.style.display = "block";
+    detailEl.style.display = "none";
+    if(legend) legend.textContent = "💡 提示：点击领域 / 章节标题可展开收起";
+    // re-render so mastery state changes made in map view are reflected
+    renderTree();
+  }
+}
+
+function countLeaves(node){
+  if(!node.children || !node.children.length) return 1;
+  return node.children.reduce((s,c)=>s+countLeaves(c),0);
+}
+function escapeAttr(s){
+  return String(s)
+    .replace(/&/g,"&amp;").replace(/"/g,"&quot;")
+    .replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTree(){
+  window._treeInited = true;
+  const root = document.getElementById("knowledgeTree");
+  const domains = (knowledgeData.children||[]);
+  const totalChapters = domains.reduce((s,d)=>s+(d.children||[]).length,0);
+  const totalLeaves = countLeaves(knowledgeData);
+  const masteredCount = Object.values(state.masteredNodes||{}).filter(Boolean).length;
+  let html = `<div class="tree-summary">
+    <span class="pill">📚 ${domains.length} 个领域</span>
+    <span class="pill">📖 ${totalChapters} 个章节</span>
+    <span class="pill">🔖 ${totalLeaves} 个知识点</span>
+    <span class="pill">✅ 已掌握 ${masteredCount} / ${totalLeaves}</span>
+    <span class="hint">点击标题展开收起　·　点击右上"标记"记录已掌握</span>
+  </div>`;
+  if(!domains.length){
+    html += `<div class="tree-empty">暂无知识点数据</div>`;
+    root.innerHTML = html;
+    return;
+  }
+  html += `<div class="tree-domains">`;
+  domains.forEach((d,di)=>{
+    const color = (d.itemStyle && d.itemStyle.color) || "#64748b";
+    const chapters = d.children||[];
+    const leafCount = countLeaves(d);
+    html += `<div class="tree-domain" data-di="${di}" style="border-top:3px solid ${color}">
+      <div class="tree-domain-head" style="color:${color}">
+        <span class="caret">▼</span> ${d.name}
+        <span class="count">${chapters.length} 章 · ${leafCount} 知识点</span>
+      </div>
+      <div class="tree-chapters">
+        ${chapters.length ? chapters.map((ch,ci)=>renderTreeChapter(ch,di,ci,color)).join("") : '<div class="tree-empty" style="padding:14px">本领域暂无内容</div>'}
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  root.innerHTML = html;
+  attachTreeHandlers();
+}
+
+function renderTreeChapter(ch, di, ci, color){
+  const leaves = ch.children || [];
+  return `<div class="tree-chapter" data-di="${di}" data-ci="${ci}">
+    <div class="tree-chapter-head">
+      <span class="caret">▼</span> ${ch.name}
+      <span class="count">${leaves.length} 个</span>
+    </div>
+    <div class="tree-leaves">
+      ${leaves.map(leaf=>renderTreeLeaf(leaf,color)).join("")}
+    </div>
+  </div>`;
+}
+
+function renderTreeLeaf(leaf, color){
+  const det = leaf.detail || {};
+  const mastered = state.masteredNodes[leaf.name] ? "mastered" : "";
+  let text = det.text || "";
+  if(text && blankMode && det.blanks){
+    det.blanks.forEach(b=>{
+      const re = new RegExp(b.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g");
+      text = text.replace(re, `<span class="blank" tabindex="0">${b}</span>`);
+    });
+  }
+  return `<div class="tree-leaf ${mastered}" data-leaf="${escapeAttr(leaf.name)}">
+    <div class="leaf-name">
+      <span class="dot" style="color:${color}">●</span>
+      <span>${leaf.name}</span>
+      <button class="leaf-mark" type="button">${mastered?"✓ 已掌握":"☐ 标记"}</button>
+    </div>
+    ${text ? `<div class="leaf-text">${text}</div>` : ""}
+    ${det.mnemonic ? `<div class="leaf-mnemonic">📝 ${det.mnemonic}</div>` : ""}
+  </div>`;
+}
+
+function attachTreeHandlers(){
+  const root = document.getElementById("knowledgeTree");
+  root.querySelectorAll(".tree-domain-head").forEach(h=>{
+    h.onclick = ()=>h.parentElement.classList.toggle("collapsed");
+  });
+  root.querySelectorAll(".tree-chapter-head").forEach(h=>{
+    h.onclick = ()=>h.parentElement.classList.toggle("collapsed");
+  });
+  root.querySelectorAll(".leaf-mark").forEach(b=>{
+    b.onclick = e=>{
+      e.stopPropagation();
+      const leafEl = b.closest(".tree-leaf");
+      const key = leafEl.dataset.leaf;
+      const isMastered = !!state.masteredNodes[key];
+      state.masteredNodes[key] = isMastered ? 0 : 1;
+      saveState();
+      leafEl.classList.toggle("mastered", !isMastered);
+      b.textContent = !isMastered ? "✓ 已掌握" : "☐ 标记";
+      // update summary count without full re-render
+      const total = countLeaves(knowledgeData);
+      const masteredCount = Object.values(state.masteredNodes||{}).filter(Boolean).length;
+      const pill = root.querySelector(".tree-summary .pill:nth-child(4)");
+      if(pill) pill.textContent = `✅ 已掌握 ${masteredCount} / ${total}`;
+      refreshPassport();
+    };
+  });
+  root.querySelectorAll(".blank").forEach(b=>{
+    b.addEventListener("click", ()=>b.classList.toggle("revealed"));
+    b.addEventListener("mouseenter", ()=>b.classList.add("revealed"));
+  });
+}
+
+function expandAllTree(){
+  document.querySelectorAll("#knowledgeTree .tree-domain, #knowledgeTree .tree-chapter")
+    .forEach(el=>el.classList.remove("collapsed"));
+}
+function collapseAllTree(){
+  // collapse chapters but keep domains open so the top-level structure stays visible
+  document.querySelectorAll("#knowledgeTree .tree-chapter")
+    .forEach(el=>el.classList.add("collapsed"));
+  document.querySelectorAll("#knowledgeTree .tree-domain")
+    .forEach(el=>el.classList.remove("collapsed"));
 }
 function renderMap(collapse){
   function transform(node, depth){
